@@ -1,0 +1,389 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap");
+:root {
+  font:
+    16px/1.5 "DM Sans",
+    system-ui,
+    sans-serif;
+  color: #193c32;
+  background: #f6f5ef;
+  --pine: #133c31;
+  --mint: #d5ef84;
+  --line: #cdd5c9;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+header {
+  height: 66px;
+  padding: 0 max(5vw, 20px);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fbfbf6;
+}
+a {
+  color: inherit;
+}
+.brand {
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -1.2px;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.brand i {
+  font-style: normal;
+  background: var(--pine);
+  color: var(--mint);
+  border-radius: 10px;
+  width: 35px;
+  height: 35px;
+  text-align: center;
+  line-height: 33px;
+}
+#connection {
+  font-size: 0.8rem;
+}
+main {
+  max-width: 1190px;
+  margin: auto;
+  padding: 30px max(3vw, 16px) 76px;
+}
+.hero {
+  background: #123d31;
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  color: #fbfbea;
+  isolation: isolate;
+}
+.heroCopy {
+  position: relative;
+  padding: clamp(26px, 5vw, 66px);
+  max-width: 570px;
+}
+.heroCopy p {
+  max-width: 320px;
+  color: #e0e8dc;
+}
+.atlas {
+  position: absolute;
+  inset: 0 0 0 36%;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #123d31, transparent 35%),
+    url("/field.svg") center/cover;
+}
+.hero h1,
+h1,
+h2,
+.card strong {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+.hero h1 {
+  font-size: clamp(70px, 8.6vw, 116px);
+  line-height: 0.88;
+  margin: 24px 0 16px;
+}
+.hero h1 span {
+  color: #e4ac64;
+}
+small {
+  font-size: 0.69rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #557466;
+}
+.hero small {
+  color: #d6ebba;
+}
+.hero .primary {
+  background: var(--mint);
+  color: #163a2f;
+}
+.intro {
+  margin: 18px 0 24px;
+}
+.hero + .intro {
+  margin-top: 38px;
+}
+h1 {
+  font-size: clamp(42px, 5vw, 62px);
+  margin: 6px 0 10px;
+}
+h2 {
+  font-size: 29px;
+  margin: 6px 0 20px;
+}
+p {
+  color: #4c655a;
+  margin: 8px 0 19px;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  border: 1px solid #b6c3b8;
+  background: #fffefa;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 650;
+  cursor: pointer;
+  min-height: 44px;
+}
+button:hover {
+  border-color: #486f5c;
+  background: #edf1e7;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #cf8724;
+  outline-offset: 3px;
+}
+button:disabled {
+  opacity: 0.55;
+}
+button.primary {
+  background: var(--pine);
+  color: white;
+  border-color: transparent;
+}
+.light {
+  background: transparent;
+  color: #f5f7ed;
+  border-color: #859b89;
+}
+.light:hover {
+  background: #214c3e;
+}
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 18px 0 4px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: 13px;
+}
+.card {
+  position: relative;
+  text-align: left;
+  padding: 20px;
+  min-height: 172px;
+  background: #fffef8;
+  border-color: var(--line);
+}
+.card i {
+  display: block;
+  background: #e9efdf;
+  color: #38634b;
+  font: 27px/39px sans-serif;
+  text-align: center;
+  width: 40px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+.card:nth-child(3n + 2) i {
+  background: #f4e7d2;
+  color: #9a6430;
+}
+.card strong {
+  display: block;
+  font-size: 30px;
+}
+.card p {
+  font-weight: 400;
+  font-size: 0.89rem;
+  margin: 6px 0 0;
+}
+.card span {
+  position: absolute;
+  right: 16px;
+  top: 12px;
+  color: #778e7f;
+}
+.panel {
+  background: #fffef9;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: clamp(16px, 3vw, 32px);
+  margin-bottom: 14px;
+}
+form.panel {
+  max-width: 700px;
+}
+.columns {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 16px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e2e5db;
+  padding: 10px 0;
+  gap: 8px;
+}
+.row span,
+em {
+  color: #557264;
+  font-size: 0.85rem;
+}
+.mini {
+  font-size: 0.8rem;
+  padding: 4px 10px;
+}
+.code {
+  font: 700 18px monospace;
+  letter-spacing: 2px;
+}
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 15px;
+}
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.88rem;
+  margin-bottom: 16px;
+}
+input,
+select {
+  display: block;
+  width: 100%;
+  margin: 6px 0 0;
+  min-height: 46px;
+  padding: 10px;
+  background: white;
+  border: 1px solid #a7b6aa;
+  border-radius: 8px;
+}
+.map {
+  height: min(62vh, 550px);
+  min-height: 230px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #e5ebdf;
+  position: relative;
+}
+.map.live {
+  height: 48dvh;
+}
+.gamehead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+.gamehead h1 {
+  margin: 0;
+}
+.gamehead b {
+  font: 700 27px monospace;
+}
+.controls {
+  margin-top: 12px;
+}
+.controls label {
+  max-width: 360px;
+}
+.controls p:empty {
+  display: none;
+}
+.controls .row {
+  padding-top: 0;
+}
+.park {
+  display: block;
+  margin-top: 8px;
+  width: 100%;
+}
+#notice {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #18372f;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 12px;
+  z-index: 100;
+  max-width: 92vw;
+  width: max-content;
+  box-shadow: 0 3px 20px #17372933;
+}
+#summary {
+  margin-top: 15px;
+}
+@media (max-width: 720px) {
+  header {
+    height: 55px;
+  }
+  main {
+    padding-top: 16px;
+  }
+  .columns {
+    grid-template-columns: 1fr;
+  }
+  .cards {
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  .card {
+    padding: 14px;
+    min-height: 160px;
+  }
+  .card strong {
+    font-size: 25px;
+  }
+  .atlas {
+    left: 20%;
+    opacity: 0.78;
+  }
+  .heroCopy {
+    padding: 28px 20px;
+  }
+  .hero p {
+    max-width: 220px;
+  }
+  .hero {
+    border-radius: 15px;
+  }
+  .map {
+    height: 44dvh;
+  }
+  .fields {
+    grid-template-columns: 1fr;
+  }
+  .intro {
+    margin: 12px 0 18px;
+  }
+  .controls .actions button {
+    flex: 1;
+  }
+  .card i {
+    margin-bottom: 10px;
+  }
+  .fieldgrid {
+    gap: 8px;
+  }
+}
