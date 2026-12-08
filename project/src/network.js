@@ -136,6 +136,9 @@ export class MatchLink {
     const pc = new RTCPeerConnection(this.ice),
       v = { pc, since: Date.now(), pending: [] };
     this.peers.set(id, v);
+    pc.onconnectionstatechange = () => this.peerState?.(id, this.peerStatus(id));
+    pc.oniceconnectionstatechange = () =>
+      this.peerState?.(id, this.peerStatus(id));
     pc.onicecandidate = (e) => {
       if (e.candidate)
         this.sendControl({
@@ -149,7 +152,10 @@ export class MatchLink {
   }
   attach(id, v, ch) {
     v.ch = ch;
-    ch.onopen = () => this.connected(id);
+    ch.onopen = () => {
+      this.peerState?.(id, this.peerStatus(id));
+      this.connected(id);
+    };
     ch.onmessage = (e) => {
       if (
         typeof e.data !== "string" ||
@@ -187,6 +193,7 @@ export class MatchLink {
     };
     ch.onclose = () => {
       if (this.peers.get(id) === v) {
+        this.peerState?.(id, this.peerStatus(id));
         this.remove(id);
         this.peerLost(id);
       }
@@ -288,10 +295,21 @@ export class MatchLink {
     );
     return totals;
   }
+  peerStatus(id) {
+    const v = this.peers.get(id);
+    if (!v) return null;
+    return {
+      channel: v.ch?.readyState || "connecting",
+      connection: v.pc.connectionState || "new",
+      ice: v.pc.iceConnectionState || "new",
+    };
+  }
   remove(id) {
     const v = this.peers.get(id);
+    if (!v) return;
     this.peers.delete(id);
     v?.pc.close();
+    this.peerState?.(id, null);
   }
   close() {
     try {

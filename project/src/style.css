@@ -247,6 +247,11 @@ em {
   color: #557264;
   font-size: 0.85rem;
 }
+.lobby-status {
+  margin: 14px 0 0;
+  color: #8b5a26;
+  font-size: 0.9rem;
+}
 .mini {
   font-size: 0.8rem;
   padding: 4px 10px;

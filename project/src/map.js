@@ -3,6 +3,7 @@ async function sdk() {
   if (!loaded)
     loaded = (async () => {
       const res = await fetch("/api/config");
+      if (!res.ok) throw Error("Map configuration unavailable from the server.");
       const { arcgisKey } = await res.json();
       if (!arcgisKey) throw Error("The map needs an ArcGIS browser key.");
       const css = document.createElement("link");
@@ -50,6 +51,16 @@ export async function mountMap(el, point, click) {
       popup: { dockEnabled: false },
       ui: { components: ["zoom", "attribution"] },
     });
+  try {
+    await view.when();
+  } catch (e) {
+    view.destroy();
+    throw Error(
+      e?.message?.includes("key")
+        ? "ArcGIS rejected the browser key. Check its deployed-site referrer."
+        : "ArcGIS could not load the basemap. Check the browser console and key permissions.",
+    );
+  }
   const graphic = (geometry, symbol, title, content) =>
     new Graphic({
       geometry,

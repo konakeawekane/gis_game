@@ -162,6 +162,34 @@ function updateMap() {
   const gps = $("#gps");
   if (gps) gps.textContent = locStatus;
 }
+function peerLabel(p) {
+  if (p.host) return "Host";
+  if (!p.online) return "Offline";
+  const state = link?.peerStatus(p.id);
+  if (state?.channel === "open") return p.ready ? "Ready" : "Connected · Mark ready";
+  if (state?.connection === "failed" || state?.ice === "failed")
+    return p.ready ? "Ready · Connection failed" : "Connection failed";
+  if (p.ready) return "Ready · Connecting…";
+  return "Joining · Connecting…";
+}
+function startBlock(active) {
+  const minimum = draft.mode === "Traitor" ? 3 : 2;
+  if (active.length < minimum)
+    return `Need at least ${minimum} connected players (currently ${active.length}).`;
+  const unready = active.filter((p) => !p.host && !p.ready);
+  const disconnected = active.filter(
+    (p) => !p.host && link?.peerStatus(p.id)?.channel !== "open",
+  );
+  const names = (items) => items.map((p) => p.name).join(", ");
+  if (unready.length && disconnected.length)
+    return `${names(unready)} must mark ready; ${names(disconnected)} must connect.`;
+  if (unready.length) return `${names(unready)} must mark ready.`;
+  if (disconnected.length)
+    return `${names(disconnected)} are ready, but their game connection is still connecting.`;
+  if (draft.mode === "Traitor" && draft.initial >= active.length / 2)
+    return "Start with fewer traitors than civilians.";
+  return "All players are ready and connected.";
+}
 async function mapHere(id, click) {
   const n = gen,
     el = $(id);
@@ -245,6 +273,9 @@ async function connect(s) {
         viewState = null;
         if (route() === "/play") render();
       }
+    },
+    peerState: () => {
+      if (route() === "/lobby" || route() === "/host/lobby") render();
     },
     connected: (id) => {
       if (s.host) {
@@ -431,13 +462,7 @@ function lobby(host) {
           '<div class="row"><b>' +
           safe(p.name) +
           "</b><span>" +
-          (p.host
-            ? "Host"
-            : !p.online
-              ? "Offline"
-              : p.ready
-                ? "Ready"
-                : "Joining") +
+          peerLabel(p) +
           "</span>" +
           (host && !p.host
             ? '<button class="mini kick" data-id="' + p.id + '">Remove</button>'
@@ -454,6 +479,11 @@ function lobby(host) {
             : "Ready to play",
           "primary",
         )) +
+    (host
+      ? '<p class="lobby-status">' +
+        safe(startBlock(roster.filter((p) => p.online))) +
+        "</p>"
+      : "") +
     '</section><section class="panel"><h2>Room invite</h2><canvas id="qr"></canvas><p class="code">' +
     safe(ses.code) +
     "</p>" +
@@ -488,18 +518,8 @@ function lobby(host) {
     );
   bind("start", () => {
     const active = roster.filter((p) => p.online);
-    if (draft.mode === "Traitor" && draft.initial >= active.length / 2)
-      throw Error("Start with fewer traitors than civilians");
-    if (active.length < (draft.mode === "Traitor" ? 3 : 2))
-      throw Error("More players are needed to start");
-    if (
-      active.some(
-        (p) =>
-          !p.host &&
-          (!p.ready || link.peers.get(p.id)?.ch?.readyState !== "open"),
-      )
-    )
-      throw Error("Waiting for players to connect and mark ready");
+    const reason = startBlock(active);
+    if (reason !== "All players are ready and connected.") throw Error(reason);
     game = startGame(draft, active);
     syncing = false;
     snapCache = {};
